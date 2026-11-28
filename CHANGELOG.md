@@ -1,3 +1,16 @@
+## v1.11.0
+- Added closing credits
+  - Credits can be started by the GM below the story act title when act 3 is reached or all players are dead
+  - Under Story > Credits the duration and the content (writers, artists, special thanks) can be set
+  - Background music can be chosen and the credits duration synched to the music duration
+- Added house rule settings menu
+  - Added house rule "Edge ignored dice do not cause wounds"
+- Improved query dialogue ui
+- Removed some unnecessary console logs and marked the rest as info
+- Added active effect roll behaviour flag `flawignorethreshold`, if number of open wounds is at or below this value, all flaws get ignored
+- Inspected rolls are now also printed into the console for more detailed inspection
+- Fixed small logic bugs
+
 ## v1.10.5
 - Added missing translation string
 - Fixed edge case logic bug

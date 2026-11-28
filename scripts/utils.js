@@ -157,7 +157,8 @@ export class utils {
 				redrawomendice : combine.rollbehaviour.redrawomendice + modifier.rollbehaviour.redrawomendice,
 				rerolls : combine.rollbehaviour.rerolls + modifier.rollbehaviour.rerolls,
 				flawhnl : combine.rollbehaviour.flawhnl || modifier.rollbehaviour.flawhnl,//use highest and lowest dice when rolling with flaw
-				edgehnl : combine.rollbehaviour.edgehnl || modifier.rollbehaviour.edgehnl//use highest and lowest dice when rolling with edge
+				edgehnl : combine.rollbehaviour.edgehnl || modifier.rollbehaviour.edgehnl,//use highest and lowest dice when rolling with edge
+				flawignorethreshold : Math.max(combine.rollbehaviour.flawignorethreshold, modifier.rollbehaviour.flawignorethreshold) //ignore flaws if number of unfilled wounds is at maximum this
 			}
 		}
 		
@@ -221,6 +222,21 @@ export class utils {
 			
 			return JSON.parse(cleaned);
 		}
+	}
+
+	static async audioDuration(path) {
+		const audio = new Audio(path);
+
+		await new Promise((resolve, reject) => {
+			audio.addEventListener('loadedmetadata', resolve, {once : true});
+			audio.addEventListener('error', reject, {once : true});
+		})
+
+		return audio.duration;
+	}
+
+	static pauseAllSound() {
+		game.audio.playing.forEach(audio => {if (audio.playing) audio.pause()});
 	}
 	
 	static currentActor(type = "pc") {

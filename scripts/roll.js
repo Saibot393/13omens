@@ -37,7 +37,7 @@ export class o13Roll extends Roll {
 		this._formula = this.formula;
 		this.terms = this.constructor.parse(this.formula, this.data);
 		
-		if (CONFIG.debug.o13?.rolls) console.log(this);
+		if (CONFIG.debug.o13?.rolls) console.info(this);
 	}
 
 	get rollData() {
@@ -148,8 +148,14 @@ export class o13Roll extends Roll {
 	get flaws() {
 		return this._rollData.flaws;
 	}
+
+	get ignoreAllFlaws() {
+		if (!isNaN(this.rollBehaviour?.flawignorethreshold)) return this.actor.maxWounds - this.actor?.woundDiceCount?.omen <= this.rollBehaviour.flawignorethreshold;
+	}
 	
 	get flawsCount() {
+		if (this.ignoreAllFlaws) return 0;
+
 		return this._rollData.flaws.filter(flaw => !flaw?.ignored).length + (this.useStrain ? 1 : 0);
 	}
 	
@@ -194,7 +200,7 @@ export class o13Roll extends Roll {
 	}
 	
 	get FERollMod() {
-		return this.FEDifference == 0 ? "" : this.FEDifference > 0 ? (this.rollBehaviour.flawhnl ? "klh" : "kh2") : (this.rollBehaviour.flawhnl ? "klh" : "kl2");
+		return this.FEDifference == 0 ? "" : this.FEDifference > 0 ? (this.rollBehaviour.edgehnl ? "klh" : "kh2") : (this.rollBehaviour.flawhnl ? "klh" : "kl2");
 	}	
 	
 	get FEDescription() {
@@ -306,7 +312,12 @@ export class o13Roll extends Roll {
 	}
 	
 	get hasWound() {
-		return this.actor && this.taskRisk != "harmless" && this.diceResults.find(dice => dice.face <= this.woundThreshold && dice.type == "omen");
+		return this.actor && this.taskRisk != "harmless" && this.diceResults.find(dice => {
+			const faceMatches = dice.face <= this.woundThreshold && dice.type == "omen";
+			const woundIgnored = this.houseRules.edgeIgnoredDicenoWounds && this.FEDifference > 0 && dice.crossed; //HR
+
+			return faceMatches && !woundIgnored;
+		});
 	}
 	
 	get hasStrain() {
@@ -534,7 +545,13 @@ export class o13Roll extends Roll {
 	get show3d() {//DSN
 		return !this.canValiantSacrifice;
 	}
-	
+
+	get houseRules() {
+		return {
+			edgeIgnoredDicenoWounds : game.settings.get("13omens", "HR_edgeIgnoredDicenoWounds")
+		}
+	}
+
 	toMessage(messageData = {}, options = {}) { //DSN
 		messageData.flags ??= {};
 		messageData.flags["dice-so-nice"] ??= {};
@@ -565,7 +582,7 @@ export class o13rollConfig extends o13WaitMixIn(HandlebarsApplicationMixin(Appli
 		this._secondaryView = options.isSecondary;
 		this._closed = false;
 		
-		if (CONFIG.debug.o13?.rolls) console.log(this);
+		if (CONFIG.debug.o13?.rolls) console.info(this);
 		
 		if (options.quickRoll) o13rollConfig.roll.call(this)
 		else if (!this._secondaryView) this._applyUpdate(false, true);
@@ -953,6 +970,8 @@ Hooks.on("getChatMessageContextOptions", (app, menuItems) => {
 			const relevantRoll =  rolls?.find(roll => roll instanceof o13Roll);
 
 			if (relevantRoll) {
+				console.info("Inspected roll:", relevantRoll);
+
 				new o13rollConfig(undefined, relevantRoll.rollData, {auxiliaryData : relevantRoll.auxiliaryData});
 			}
 		},

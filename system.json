@@ -2,7 +2,7 @@
   "id": "13omens",
   "title": "13 Omens",
   "description": "A system for Paizo's horror tabletop RPG 13 Omens",
-  "version": "1.10.5",
+  "version": "1.11.0",
   "compatibility": {
     "minimum": 13,
     "verified": 14,
@@ -12,6 +12,7 @@
 	"styles/13omens.css",
 	"styles/dice.css",
 	"styles/banner.css",
+    "styles/credits.css",
 	"styles/screenBorder.css",
 	"styles/tokenCreator.css"
   ],
@@ -42,7 +43,7 @@
   "primaryTokenAttribute": "resources.health",
   "secondaryTokenAttribute": "resources.power",
   "url": "https://github.com/Saibot393/13omens",
-  "download": "https://github.com/Saibot393/13omens/archive/refs/tags/v1.10.5.zip",
+  "download": "https://github.com/Saibot393/13omens/archive/refs/tags/v1.11.0.zip",
   "manifest": "https://github.com/Saibot393/13omens/releases/latest/download/system.json",
   "readme": "https://github.com/Saibot393/13omens/blob/main/README.md",
   "changelog": "https://github.com/Saibot393/13omens/blob/main/CHANGELOG.md",
