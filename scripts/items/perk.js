@@ -6,7 +6,7 @@ import {utils} from "../utils.js";
 
 import {o13checkQuery} from "../dialogues/checkQuery.js";
 
-const USESPEROPTIONS = ["passive", "act", "story", "character", "custom"];
+const USESPEROPTIONS = ["passive", "act", "story", "character", "custom", "scene"];
 
 const AECONDITIONOPTIONS = ["usesleft", "always", "usedup", "nextroll"];
 
@@ -69,6 +69,14 @@ export function o13perkItemMixin(base) {
 			
 			return this.system.usesper.value ?? 0;
 		}
+
+		get usesUsed() {
+			if (this.system.usesper.per == "character") {
+				return this.availableCharacters.find(actor => this.usedforCharacter(actor));
+			}
+
+			return this.system.usesper.value < this.system.usesper.max;
+		}
 		
 		usedforCharacter(character) {
 			return this.system.usesper.usedcharacters?.includes(character.id);
@@ -109,12 +117,22 @@ export function o13perkItemMixin(base) {
 		
 		async restoreUse() {
 			if (this.system.usesper.per == "character") {
-				this.useCharacter(false);
+				return this.useCharacter(false);
 			}
 			else {
 				if (this.canBeUsed) {
-					this.update({system : {usesper : {value : Math.min(this.usesLeft + 1, this.usesMax)}}});
+					await this.update({system : {usesper : {value : Math.min(this.usesLeft + 1, this.usesMax)}}});
 				}
+			}
+		}
+
+		get canRestorePerScene() {
+			return this.system.usesper.per == "scene";
+		}
+
+		async newScene() {
+			if (this.canRestorePerScene) {
+				return this.update({system : {usesper : {value : this.usesMax}}});
 			}
 		}
 		

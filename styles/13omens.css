@@ -306,6 +306,10 @@ range-picker.o13-input input {
 	color: var(--o13-dark-smoke-grey);
 }
 
+.o13-clickable-disabled{
+	color: var(--o13-dark-smoke-grey);
+}
+
 .o13-header-label .o13-clickable:hover {
 	color: var(--o13-dark-smoke-grey);
 }

@@ -454,6 +454,20 @@ export function o13pcActorMixin(base) {
 		toggleUsePerkOnNextRoll(id) {
 			this.pickedPerks[id]?.toggleUseOnNextRoll();
 		}
+
+		get hasPerScenePerk() {
+			return Object.values(this.pickedPerks).find(perk => perk.canRestorePerScene);
+		}
+
+		get canRestorePerScenePerk() {
+			return Object.values(this.pickedPerks).find(perk => perk.canRestorePerScene && perk.usesUsed);
+		}
+
+		async resetorePerScenePerks() {
+			for (const perk of Object.values(this.pickedPerks)) {
+				await perk.newScene();
+			}
+		}
 		
 		//Gear
 		
