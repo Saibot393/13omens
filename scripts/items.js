@@ -120,4 +120,15 @@ export class o13ItemSheet extends o13SheetMixin(HandlebarsApplicationMixin(ItemS
 			}
 		}
 	}
+
+	async createNewGear(event, target) {
+		if (this.item.isArchetype) {
+			if (event.shiftKey) {
+				this.item.openBulkGearCreator();
+			}
+			else {
+				this.item.createNewGear();
+			}
+		}
+	}
 }

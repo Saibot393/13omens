@@ -1,3 +1,9 @@
+## v1.11.1
+- Added perk uses "per scene"
+  - If a character has a "per scene" perk, a "Restore per scene perk uses" button will be shown in the story player list
+- Gear for archetypes can now be created in bulk by shift-clicking the "+" button
+  - For bulk creating, a string of multiple gear names, separated by a ",", can be used
+
 ## v1.11.0
 - Added closing credits
   - Credits can be started by the GM below the story act title when act 3 is reached or all players are dead

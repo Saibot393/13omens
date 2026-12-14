@@ -1,5 +1,7 @@
 const { HTMLField, NumberField, SchemaField, StringField, ArrayField, EmbeddedDocumentField, DocumentIdField, BooleanField, FilePathField, ObjectField, DocumentUUIDField } = foundry.data.fields;
 
+import {o13inputQuery} from "../dialogues/inputQuery.js";
+
 export function o13archetypeItemMixin(base) {
 	return class o13archetypeItem extends base {
 		//Updates & Create
@@ -142,6 +144,31 @@ export function o13archetypeItemMixin(base) {
 			const gear = new this.constructor({name : game.i18n.localize("13omens.titles.gear"), ...data, type : "gear", sort : maxSort + 10000});
 			
 			return this.addSubItem(gear);
+		}
+
+		async openBulkGearCreator() {
+			const bulkString = await new o13inputQuery({
+				window : {
+					title : game.i18n.localize("13omens.titles.bulkCreateGear")
+				},
+				query : game.i18n.localize("13omens.dialogues.enterBulkGearString"),
+				emptyOption : true,
+				type : "text"
+			}).wait(true);
+
+			if (bulkString) {
+				await this.bulkCreateGear(bulkString);
+			}
+		}
+
+		async bulkCreateGear(bulkString) {
+			const names = bulkString.split(",");
+
+			for (const name of names) {
+				if (name) {
+					await this.createNewGear({name : name});
+				}
+			}
 		}
 		
 		get gearData() {

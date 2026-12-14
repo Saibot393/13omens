@@ -229,6 +229,18 @@ export class o13ActorSheet extends o13SheetMixin(HandlebarsApplicationMixin(Acto
 			}
 		}
 	}
+
+	async resetorePCPerScenePerks(event, target) {
+		if (this.actor.type == "story") {
+			const pcID = target.getAttribute("pc-id");
+
+			const pc = this.actor.pcActors.find(actor => actor.id == pcID);
+
+			if (pc && pc.type == "pc") {
+				pc.resetorePerScenePerks();
+			}
+		}
+	}
 	
 	async removePC(event, target) {
 		if (this.actor.type == "story") {
@@ -434,6 +446,14 @@ export class o13ActorSheet extends o13SheetMixin(HandlebarsApplicationMixin(Acto
 		if (this.actor.isPC) {
 			if (item == this.actor.archetype) {
 				rerender = true;
+			}
+		}
+
+		if (this.actor.isStory) {
+			if (item.parent?.storyActor == this.actor) {
+				if (item.canRestorePerScene && changes.system?.usesper?.hasOwnProperty("value")) {
+					rerender = true;
+				}
 			}
 		}
 		

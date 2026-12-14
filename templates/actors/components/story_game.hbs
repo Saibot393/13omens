@@ -65,7 +65,10 @@
 			{{#each actor.pcActors as |pc|}}
 				<div class="flexrow o13-sortable draggable" draggable="true" pc-id="{{pc.id}}">
 					<span class="o13-label o13-clickable o13-content-centered" type="text" pc-id="{{pc.id}}" data-action="openPC">{{pc.name}}</span>
-					<span class="o13-label o13-content-centered" type="text" pc-id="{{pc.id}}" >{{pc.archetype.name}}</span>
+					{{#if (and pc.hasPerScenePerk pc.isHostView)}}
+                        <i class="fa-solid fa-forward-fast o13-label o13-icon o13-clickable {{#unless pc.canRestorePerScenePerk}}o13-clickable-disabled{{/unless}}" style="max-width:14px" pc-id="{{pc.id}}" data-action="resetorePCPerScenePerks" data-tooltip="{{localize "13omens.tooltips.resetorePerScenePerks"}}"></i>
+                    {{/if}}
+                    <span class="o13-label o13-content-centered" type="text" pc-id="{{pc.id}}" >{{pc.archetype.name}}</span>
 					{{!--
 						{{> "systems/13omens/templates/dice/dicebar.hbs" 
 							dice=pc.woundDice
