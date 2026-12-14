@@ -50,7 +50,7 @@ export class o13inputQuery extends o13WaitMixIn(o13uiHandlerMixin(HandlebarsAppl
             foundry.utils.setProperty(this, "_" + key, formData.object[key]);
         }
 
-        this.render(true);
+        //this.render(true);
     }
 
     async _prepareContext(options) {
