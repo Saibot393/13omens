@@ -134,5 +134,7 @@
     right: 5px;
     top: 5px;
 
+    z-index: 13013;
+
     color: var(--o13-antique-gold);
 }

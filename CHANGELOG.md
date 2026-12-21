@@ -1,3 +1,7 @@
+## v1.11.2
+- Fixed bug that prevented the credits close button from working once the credit content reached the top of the screen
+- Valiant sacrifice is now disabled for harmless rolls
+
 ## v1.11.1
 - Added perk uses "per scene"
   - If a character has a "per scene" perk, a "Restore per scene perk uses" button will be shown in the story player list

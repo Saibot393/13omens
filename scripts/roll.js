@@ -85,7 +85,7 @@ export class o13Roll extends Roll {
 	}
 	
 	get canValiantSacrifice() {
-		return this._canvaliantsacrifice && this.rollsOmenDice;
+		return this._canvaliantsacrifice && this.rollsOmenDice && (this.taskRisk != "harmless");
 	}
 	
 	get hasValiantlySacrificed() {
